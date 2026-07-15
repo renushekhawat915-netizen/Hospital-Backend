@@ -1,15 +1,21 @@
 from pydantic import BaseModel
+from typing import Optional
 
 class DoctorCreate(BaseModel):
     name : str
     specialization : str
-    status : str
+    experiences : int
+
+class UpdateDoctor(BaseModel):
+    name : str
+    specialization : str
+    experiences : int
 
 class DoctorResponse(BaseModel):
      id : int
-     name : str
-     specialization : str
-     status : str
+     name : Optional[str] = None
+     specialization : Optional[str] = None
+     experiences : Optional[int] = None
 
-     class config:
-        from_attributes : True
+     class Config:
+        from_attributes = True
